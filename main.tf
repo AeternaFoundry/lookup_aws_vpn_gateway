@@ -15,5 +15,12 @@ data "aws_vpn_gateway" "vpn_gateway_lookup" {
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 

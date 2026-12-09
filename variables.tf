@@ -11,6 +11,8 @@ Optional:
     - filter (block):
         - name (required)
         - values (required)
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -24,6 +26,9 @@ EOT
       name   = string
       values = set(string)
     })))
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
 }
 
